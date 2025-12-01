@@ -1,0 +1,40 @@
+name: LongevityApp
+options:
+  deploymentTarget:
+    iOS: 16.0
+configs:
+  Debug: debug
+  Release: release
+packages:
+  Alamofire:
+    url: https://github.com/Alamofire/Alamofire.git
+    from: 5.8.0
+  KeychainAccess:
+    url: https://github.com/kishikawakatsumi/KeychainAccess.git
+    from: 4.2.2
+targets:
+  LongevityApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    settings:
+      INFOPLIST_FILE: Sources/App/Info.plist
+      PRODUCT_BUNDLE_IDENTIFIER: com.longevity.app
+      SWIFT_VERSION: 5.10
+      DEVELOPMENT_TEAM: ""
+      CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: Alamofire
+      - package: KeychainAccess
+  LongevityAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    settings:
+      INFOPLIST_FILE: Tests/Info.plist
+    dependencies:
+      - target: LongevityApp
+

@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Node
+longevity-backend/node_modules
+longevity-backend/dist
+longevity-backend/coverage
+
+# Swift / Xcode
+longevity-ios/DerivedData
+longevity-ios/*.xcodeproj
+longevity-ios/*.xcworkspace
+longevity-ios/Build
+
+# Env files
+.env
+longevity-backend/.env
+
